@@ -1,32 +1,35 @@
-# Use an official Node.js image as the base (LTS version for stability)
-FROM node:18-alpine AS builder
+# ---------- Build Stage ----------
+FROM node:16-alpine AS builder
 
-# Set the working directory inside the container
 WORKDIR /app
 
-# Copy package.json and package-lock.json first (Leverage Docker cache)
+# Copy dependency files
 COPY package*.json ./
 
-# Install dependencies in a clean environment
-RUN npm ci --only=production
+# Install dependencies
+RUN npm install
 
-# Copy the rest of the application source code
+# Copy project source
 COPY . .
 
-# Build the React app
+# Ignore CRA dependency checks
+ENV SKIP_PREFLIGHT_CHECK=true
+
+# Build React app
 RUN npm run build
 
-# ---- Production Stage ----
-FROM node:18-alpine
 
-# Set the working directory
+# ---------- Production Stage ----------
+FROM node:16-alpine
+
 WORKDIR /app
 
-# Copy the built React app from the builder stage
-COPY --from=builder /app .
+# Install static file server
+RUN npm install -g serve
 
-# Expose the port the app runs on
+# Copy built files only
+COPY --from=builder /app/build ./build
+
 EXPOSE 3000
 
-# Start the application
-CMD ["npm", "start"]
+CMD ["serve","-s","build","-l","3000"]
