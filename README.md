@@ -1,137 +1,530 @@
-# 🍽️ **Zomato Clone: Secure Deployment with DevSecOps CI/CD**  
+# 🍽️ Zomato Clone - DevSecOps CI/CD Pipeline Project
 
-![Zomato Clone](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*X_hm5iF0NRjbOZHB6RQIFA.jpeg)  
+## 📌 Project Overview
 
-🚀 **A full-stack Zomato Clone with DevSecOps integration for a secure and scalable deployment.**  
+This project demonstrates the implementation of an **End-to-End DevSecOps CI/CD Pipeline** for a React-based **Zomato Clone Application** using modern DevOps and Security tools.
 
-This **Zomato Clone: Secure Deployment with DevSecOps CI/CD** repository is a **full-stack food delivery application** inspired by Zomato. It includes a **React.js frontend** and integrates DevSecOps practices to ensure a secure and automated deployment pipeline.  
+The complete workflow automates:
 
-## 🔹 **Key Features:**  
+- Source Code Integration
+- Continuous Integration & Continuous Delivery (CI/CD)
+- Static Code Analysis
+- Dependency Vulnerability Scanning
+- Filesystem & Container Security Scanning
+- Docker Image Build & Push
+- Automated Container Deployment
 
-✅ **User-friendly UI** – Interactive menu, checkout, and order tracking.  
-✅ **Secure DevOps Pipeline** – CI/CD automation with security checks.  
-✅ **Optimized Deployment** – Uses containerization & cloud hosting.  
-✅ **React.js-Based Frontend** – Built with Create React App.  
-✅ **Production-Ready** – Includes build optimizations & best practices.  
-
-> This repo is a great **learning project** for those interested in **DevSecOps, CI/CD, and secure web app deployment**. 🚀
-
-🔗 **Read the detailed blog post:** [Zomato Clone - Secure Deployment with DevSecOps CI/CD](https://blog.prodevopsguytech.com/zomato-clone-secure-deployment-with-devsecops-cicd)  
-
-## 📸 **Project Screenshots**  
-
-| Home Page | Menu View | Checkout Page |  
-|-----------|----------|---------------|  
-| ![](https://miro.medium.com/v2/resize:fit:750/format:webp/1*xVxk3tSbk9yA6hel60t13g.png) | ![](https://miro.medium.com/v2/resize:fit:750/format:webp/1*KOwp6K2sOcSmDyk9Axnvhw.png) | ![](https://miro.medium.com/v2/resize:fit:750/format:webp/1*t1x_F_qwHI6anvRHS59OxA.png) |  
+The project was implemented on an AWS EC2 Ubuntu server using Jenkins as the automation server.
 
 ---
 
-## 🛠️ **Getting Started**  
+# 🚀 Tech Stack & Tools Used
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).  
+| Tool | Purpose |
+|------|----------|
+| GitHub | Source Code Management |
+| Jenkins | CI/CD Automation |
+| Docker | Containerization |
+| SonarQube | Static Code Analysis |
+| OWASP Dependency Check | Dependency Vulnerability Scanning |
+| Trivy | Filesystem & Docker Image Scanning |
+| NodeJS | Frontend Build Environment |
+| AWS EC2 | Cloud Infrastructure |
+| Ubuntu 22.04 | Operating System |
 
-### 🔧 **Prerequisites**  
+---
 
-Ensure you have **Node.js** and **npm** installed.  
+# 🏗️ Project Architecture
 
-```sh
-node -v   # Check Node.js version
-npm -v    # Check npm version
+```text
+Developer
+   ↓
+GitHub Repository
+   ↓
+Jenkins Pipeline
+   ↓
+Code Checkout
+   ↓
+SonarQube Analysis
+   ↓
+Quality Gate Validation
+   ↓
+OWASP Dependency Scan
+   ↓
+Trivy Filesystem Scan
+   ↓
+Docker Build
+   ↓
+Docker Image Scan
+   ↓
+DockerHub Push
+   ↓
+Container Deployment
 ```
 
-### 📦 **Installation**  
+---
 
-Clone the repository and install dependencies:  
+# ☁️ AWS EC2 Setup
 
-```sh
-git clone https://github.com/your-repo/zomato-clone.git  
-cd zomato-clone  
-npm install  
+## Step 1 — Launch EC2 Instance
+
+Created an Ubuntu 22.04 EC2 instance with required inbound rules.
+
+### Open Ports
+
+| Port | Purpose |
+|------|----------|
+| 22 | SSH |
+| 8080 | Jenkins |
+| 9000 | SonarQube |
+| 3000 | React Application |
+
+---
+
+# ⚙️ Jenkins Installation
+
+## Install Java & Jenkins
+
+```bash
+sudo apt update -y
+
+wget -O - https://packages.adoptium.net/artifactory/api/gpg/key/public | tee /etc/apt/keyrings/adoptium.asc
+
+echo "deb [signed-by=/etc/apt/keyrings/adoptium.asc] \
+https://packages.adoptium.net/artifactory/deb \
+$(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" \
+| tee /etc/apt/sources.list.d/adoptium.list
+
+sudo apt update -y
+sudo apt install temurin-17-jdk -y
+
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key \
+| sudo tee /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+https://pkg.jenkins.io/debian-stable binary/ \
+| sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+sudo apt-get update -y
+sudo apt-get install jenkins -y
+
+sudo systemctl enable jenkins
+sudo systemctl start jenkins
 ```
 
-### 🚀 **Running the App**  
+---
 
-Start the development server:  
+# 🐳 Docker Installation
 
-```sh
-npm start  
+```bash
+sudo apt-get update
+sudo apt-get install docker.io -y
+
+sudo usermod -aG docker ubuntu
+newgrp docker
+
+sudo chmod 777 /var/run/docker.sock
 ```
 
-🔗 Open [http://localhost:3000](http://localhost:3000) in your browser.  
-
 ---
 
-## 📜 **Available Scripts**  
+# 🔍 SonarQube Setup
 
-| Command | Description |  
-|---------|------------|  
-| `npm start` | Runs the app in development mode |  
-| `npm test` | Launches the test runner |  
-| `npm run build` | Builds the app for production |  
-| `npm run eject` | Ejects the default configuration (irreversible) |  
+## Run SonarQube Container
 
-For more details, check the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).  
-
----
-
-## 🚢 **Deployment**  
-
-### 🔥 **Build for Production**  
-
-```sh
-npm run build  
+```bash
+docker run -d --name sonar -p 9000:9000 sonarqube:lts-community
 ```
 
-📂 The app is built in the `build/` folder, ready for deployment.  
+Access:
 
-### 🌍 **Hosting**  
+```text
+http://<EC2-PUBLIC-IP>:9000
+```
 
-You can deploy this project on:  
+Default Credentials:
 
-- **Vercel** ([Docs](https://vercel.com/docs))  
-- **Netlify** ([Docs](https://docs.netlify.com/))  
-- **AWS Amplify** ([Docs](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html))  
-
----
-
-## 📚 Learn More  
-
-- 🏗️ [React Documentation](https://reactjs.org/)  
-- ⚡ [Code Splitting](https://facebook.github.io/create-react-app/docs/code-splitting)  
-- 🔍 [Analyzing Bundle Size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)  
-- 📲 [Making a Progressive Web App](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)  
+```text
+Username: admin
+Password: admin
+```
 
 ---
 
-## 🤝 **Contributing**  
+# 🛡️ Trivy Installation
 
-Contributions are welcome! If you'd like to improve this project, feel free to submit a pull request.  
+```bash
+sudo apt-get install wget apt-transport-https gnupg lsb-release -y
 
----
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key \
+| gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
 
-## **Hit the Star!** ⭐
+echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] \
+https://aquasecurity.github.io/trivy-repo/deb \
+$(lsb_release -sc) main" \
+| sudo tee -a /etc/apt/sources.list.d/trivy.list
 
-**If you find this repository helpful and plan to use it for learning, please give it a star. Your support is appreciated!**
-
----
-
-## 🛠️ **Author & Community**  
-
-This project is crafted by **[Harshhaa](https://github.com/NotHarshhaa)** 💡.  
-I’d love to hear your feedback! Feel free to share your thoughts.  
-
----
-
-### 📧 **Connect with me:**
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/harshhaa-vardhan-reddy) [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/NotHarshhaa)  [![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/prodevopsguy) [![Dev.to](https://img.shields.io/badge/Dev.to-0A0A0A?style=for-the-badge&logo=dev.to&logoColor=white)](https://dev.to/notharshhaa) [![Hashnode](https://img.shields.io/badge/Hashnode-2962FF?style=for-the-badge&logo=hashnode&logoColor=white)](https://hashnode.com/@prodevopsguy)  
+sudo apt-get update
+sudo apt-get install trivy -y
+```
 
 ---
 
-### 📢 **Stay Connected**  
+# 🔌 Jenkins Plugin Installation
 
-![Follow Me](https://imgur.com/2j7GSPs.png)
+Installed the following plugins:
+
+- Eclipse Temurin Installer
+- SonarQube Scanner
+- NodeJS Plugin
+- OWASP Dependency Check
+- Docker
+- Docker Pipeline
+- Docker Commons
 
 ---
 
-### 🎉 **Happy Coding!** 🚀  
+# 🧰 Global Tool Configuration
+
+Configured:
+
+- JDK 17
+- NodeJS 16
+- SonarQube Scanner
+- Dependency Check Tool
+- Docker
+
+---
+
+# 🔐 SonarQube Integration with Jenkins
+
+## Steps Performed
+
+1. Generated SonarQube Token
+2. Added Secret Text Credential in Jenkins
+3. Configured SonarQube Server
+4. Added Webhook
+
+Webhook URL:
+
+```text
+http://<JENKINS-IP>:8080/sonarqube-webhook/
+```
+
+---
+
+# 📜 Jenkins Declarative Pipeline
+
+```groovy
+pipeline {
+    agent any
+
+    tools {
+        jdk 'jdk17'
+        nodejs 'node16'
+    }
+
+    environment {
+        SCANNER_HOME = tool 'sonar-scanner'
+    }
+
+    stages {
+
+        stage('Clean Workspace') {
+            steps {
+                cleanWs()
+            }
+        }
+
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main',
+                url: 'https://github.com/YOUR_USERNAME/Zomato-App.git'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('sonar-server') {
+                    sh '''
+                    $SCANNER_HOME/bin/sonar-scanner \
+                    -Dsonar.projectName=zomato \
+                    -Dsonar.projectKey=zomato
+                    '''
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                waitForQualityGate abortPipeline: false,
+                credentialsId: 'Sonar-token'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('OWASP Dependency Check') {
+            steps {
+                dependencyCheck additionalArguments:
+                '--scan ./ --disableYarnAudit --disableNodeAudit',
+                odcInstallation: 'DP-Check'
+
+                dependencyCheckPublisher pattern:
+                '**/dependency-check-report.xml'
+            }
+        }
+
+        stage('Trivy Filesystem Scan') {
+            steps {
+                sh 'trivy fs . > trivyfs.txt'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t zomato .'
+            }
+        }
+
+        stage('Docker Image Scan') {
+            steps {
+                sh 'trivy image zomato > trivy.txt'
+            }
+        }
+
+        stage('Docker Tag & Push') {
+            steps {
+                script {
+                    withDockerRegistry(credentialsId: 'docker') {
+
+                        sh 'docker tag zomato YOUR_DOCKERHUB_USERNAME/zomato:latest'
+
+                        sh 'docker push YOUR_DOCKERHUB_USERNAME/zomato:latest'
+                    }
+                }
+            }
+        }
+
+        stage('Deploy Container') {
+            steps {
+                sh '''
+                docker run -d \
+                --name zomato \
+                -p 3000:3000 \
+                YOUR_DOCKERHUB_USERNAME/zomato:latest
+                '''
+            }
+        }
+    }
+}
+```
+
+---
+
+# 🔒 Security Implementations
+
+## ✅ SonarQube
+
+- Static code analysis
+- Code smell detection
+- Maintainability checks
+- Vulnerability identification
+
+---
+
+## ✅ OWASP Dependency Check
+
+- Scanned third-party dependencies
+- Detected CVEs
+- Generated vulnerability reports
+
+---
+
+## ✅ Trivy
+
+Performed:
+
+- Filesystem scanning
+- Docker image vulnerability scanning
+
+---
+
+# 🐳 Dockerization
+
+## Docker Build
+
+```bash
+docker build -t zomato .
+```
+
+## Docker Push
+
+```bash
+docker push <dockerhub-username>/zomato:latest
+```
+
+---
+
+# 🚀 Deployment
+
+Application deployed using Docker container:
+
+```bash
+docker run -d --name zomato -p 3000:3000 <dockerhub-username>/zomato:latest
+```
+
+Application Access:
+
+```text
+http://<EC2-PUBLIC-IP>:3000
+```
+
+---
+
+# 📊 CI/CD Pipeline Outcome
+
+Successfully implemented:
+
+- Automated CI/CD workflow
+- DevSecOps integration
+- Secure Dockerized deployment
+- Automated vulnerability scanning
+- Continuous quality validation
+
+---
+
+# ⚠️ Challenges Faced & Debugging
+
+## 1. Docker Permission Denied
+
+### Issue
+
+```text
+permission denied while trying to connect to docker daemon
+```
+
+### Fix
+
+```bash
+sudo usermod -aG docker jenkins
+sudo chmod 777 /var/run/docker.sock
+sudo systemctl restart jenkins
+```
+
+---
+
+## 2. GitHub 403 Permission Error
+
+### Issue
+
+```text
+403 Permission denied
+```
+
+### Cause
+
+Attempted pushing to another user's repository.
+
+### Fix
+
+- Forked repository
+- Changed remote URL
+- Used GitHub PAT Token
+
+---
+
+## 3. npm install Killed
+
+### Issue
+
+```text
+Killed
+```
+
+### Cause
+
+Low EC2 RAM / Out Of Memory.
+
+### Debugging
+
+```bash
+free -h
+```
+
+### Fix
+
+Added swap memory:
+
+```bash
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+
+---
+
+## 4. Jenkins Node Offline
+
+### Debugging
+
+```bash
+sudo systemctl status jenkins
+```
+
+### Fix
+
+```bash
+sudo systemctl restart jenkins
+```
+
+---
+
+## 5. Non-Fast-Forward Git Push Error
+
+### Fix
+
+```bash
+git push -f origin main
+```
+
+---
+
+# 📈 Project Benefits
+
+- Automated Software Delivery
+- Faster Deployment
+- Improved Security
+- Reduced Manual Effort
+- Continuous Monitoring
+- Scalable Deployment Process
+
+---
+
+# 📌 Future Enhancements
+
+- Kubernetes Deployment
+- Helm Integration
+- GitHub Webhooks
+- ArgoCD GitOps
+- Terraform Infrastructure Automation
+- Monitoring with Prometheus & Grafana
+
+---
+
+# 👨‍💻 Author
+
+## Milind Nagne
+
+DevOps & Cloud Enthusiast
+
+---
+
+# ⭐ Conclusion
+
+This project demonstrates a complete DevSecOps implementation using Jenkins, Docker, SonarQube, OWASP, and Trivy by automating secure application delivery from code commit to production deployment.
